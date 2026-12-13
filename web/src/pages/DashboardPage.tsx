@@ -1,32 +1,21 @@
-import { useQuery } from '@tanstack/react-query'
-import { api } from '../shared/api/client'
+import { useRate } from '../features/rate/useRate'
+import { RateCard } from '../features/rate/RateCard'
 import { getErrorMessage, toApiError } from '../shared/api/errors'
 
-// TEMPORÁRIO (fatia 0): confere a ligação front → proxy → API, o cliente axios e
-// o QueryClient. Remover na fatia 1, quando entram features/rate (useRate) e o
-// card da taxa.
-function ConnectionCheck() {
-  const { data, error, isPending } = useQuery({
-    queryKey: ['connection-check'],
-    queryFn: async ({ signal }) => (await api.get('/jobs/rate', { signal })).data,
-  })
-
-  return (
-    <div className="card">
-      <div className="label">Verificação de conexão (temporária) — GET /api/jobs/rate</div>
-      {isPending && <p>Carregando…</p>}
-      {error && <p role="alert">{getErrorMessage(toApiError(error))}</p>}
-      {data && <pre>{JSON.stringify(data, null, 2)}</pre>}
-    </div>
-  )
-}
-
 export function DashboardPage() {
+  const rateQuery = useRate()
+  const error = rateQuery.error ? getErrorMessage(toApiError(rateQuery.error)) : null
+
   return (
     <>
       <h1>Dashboard</h1>
-      <p className="sub">Taxa, explicação do cálculo e trabalhos em fabricação (fatias 1 e 2).</p>
-      <ConnectionCheck />
+      <p className="sub">Taxa atual e explicação do cálculo. Os trabalhos em fabricação entram nas próximas fatias.</p>
+      <RateCard
+        rate={rateQuery.data?.rate ?? null}
+        quantity={rateQuery.data?.quantity ?? 0}
+        isLoading={rateQuery.isPending}
+        error={error}
+      />
     </>
   )
 }

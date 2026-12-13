@@ -117,6 +117,63 @@ h1 {
   margin-bottom: 6px;
 }
 
+.rate-card {
+  display: grid;
+  gap: 14px;
+}
+
+.rate-card__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+}
+
+.card__label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.rate-card h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.rate-card__state {
+  margin: 0;
+  color: var(--muted);
+}
+
+.rate-card__state--error {
+  color: #d64545;
+}
+
+.rate-card__empty,
+.rate-card__value-block {
+  display: grid;
+  gap: 8px;
+}
+
+.rate-card__value {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.rate-card__value--empty {
+  color: var(--muted);
+}
+
+.rate-card__quantity,
+.rate-card__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
 pre {
   margin: 0;
   overflow-x: auto;
