@@ -35,6 +35,14 @@ export interface CompleteJobResponse extends Omit<Job, 'actualTime'> {
 
 export interface CancelJobResponse extends Job {}
 
+export interface UpdateCompletedJobRequest {
+  name?: string
+  volume?: number
+  actualTime?: number
+}
+
+export interface UpdateCompletedJobResponse extends Job {}
+
 export async function fetchJobs(status: JobStatus | null, signal?: AbortSignal): Promise<Job[]> {
   const { data } = await api.get<Job[]>('/jobs', {
     signal,
@@ -56,6 +64,14 @@ export async function completeJob(id: number, request: CompleteJobRequest): Prom
 
 export async function cancelJob(id: number): Promise<CancelJobResponse> {
   const { data } = await api.patch<CancelJobResponse>(`/jobs/${id}/cancel`)
+  return data
+}
+
+export async function updateCompletedJob(
+  id: number,
+  request: UpdateCompletedJobRequest,
+): Promise<UpdateCompletedJobResponse> {
+  const { data } = await api.patch<UpdateCompletedJobResponse>(`/jobs/${id}`, request)
   return data
 }
 

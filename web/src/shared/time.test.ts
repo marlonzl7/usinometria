@@ -3,6 +3,7 @@ import {
   calculateDifferenceHours,
   decimalHoursToMinutes,
   formatHoursMinutes,
+  formatHoursMinutesInput,
   formatSignedHoursMinutes,
   minutesToDecimalHours,
   parseHoursMinutes,
@@ -27,6 +28,11 @@ describe('time helpers', () => {
   it('formata horas decimais com sinal', () => {
     expect(formatSignedHoursMinutes(0.88)).toBe('+0h 53min')
     expect(formatSignedHoursMinutes(-0.88)).toBe('-0h 53min')
+  })
+
+  it('formata horas decimais como hh:mm para input', () => {
+    expect(formatHoursMinutesInput(14.7)).toBe('14:42')
+    expect(formatHoursMinutesInput(1.08)).toBe('01:05')
   })
 
   it('calcula a diferença entre atual e estimado', () => {
