@@ -4,6 +4,7 @@ import { RateCard } from '../features/rate/RateCard'
 import { JobsList } from '../features/jobs/JobsList'
 import { CreateJobModal } from '../features/jobs/CreateJobModal'
 import { CompleteJobModal } from '../features/jobs/CompleteJobModal'
+import { CancelJobModal } from '../features/jobs/CancelJobModal'
 import type { Job } from '../features/jobs/jobsApi'
 import { useJobs } from '../features/jobs/useJobs'
 import { getErrorMessage, toApiError } from '../shared/api/errors'
@@ -11,6 +12,7 @@ import { getErrorMessage, toApiError } from '../shared/api/errors'
 export function DashboardPage() {
   const [isCreateJobOpen, setIsCreateJobOpen] = useState(false)
   const [jobToComplete, setJobToComplete] = useState<Job | null>(null)
+  const [jobToCancel, setJobToCancel] = useState<Job | null>(null)
   const rateQuery = useRate()
   const jobsQuery = useJobs('IN_PROGRESS')
 
@@ -43,6 +45,7 @@ export function DashboardPage() {
         onClose={() => setIsCreateJobOpen(false)}
       />
       <CompleteJobModal job={jobToComplete} onClose={() => setJobToComplete(null)} />
+      <CancelJobModal job={jobToCancel} onClose={() => setJobToCancel(null)} />
     </>
   )
 }
