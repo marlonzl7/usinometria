@@ -7,13 +7,15 @@ interface JobsListProps {
   error: string | null
   actionLabel?: string
   onAction?: () => void
+  rowActionLabel?: string
+  onRowAction?: (job: Job) => void
 }
 
 function getEmptyMessage(count: number): string {
   return count === 0 ? 'Nenhum trabalho em fabricação no momento.' : 'Sem resultados.'
 }
 
-export function JobsList({ jobs, isLoading, error, actionLabel, onAction }: JobsListProps) {
+export function JobsList({ jobs, isLoading, error, actionLabel, onAction, rowActionLabel, onRowAction }: JobsListProps) {
   return (
     <section className="card jobs-card" aria-labelledby="jobs-card-title">
       <div className="section-header">
@@ -50,6 +52,11 @@ export function JobsList({ jobs, isLoading, error, actionLabel, onAction }: Jobs
                   {formatJobCreatedAt(job.createdAt)}
                 </p>
               </div>
+              {rowActionLabel && onRowAction && (
+                <button type="button" className="btn btn--secondary" onClick={() => onRowAction(job)}>
+                  {rowActionLabel}
+                </button>
+              )}
             </li>
           ))}
         </ul>

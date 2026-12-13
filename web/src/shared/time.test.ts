@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
+  calculateDifferenceHours,
   decimalHoursToMinutes,
   formatHoursMinutes,
+  formatSignedHoursMinutes,
   minutesToDecimalHours,
   parseHoursMinutes,
 } from './time'
@@ -20,6 +22,16 @@ describe('time helpers', () => {
   it('formata horas decimais como hh:mm', () => {
     expect(formatHoursMinutes(15.58)).toBe('15h 35min')
     expect(formatHoursMinutes(-0.5)).toBe('-0h 30min')
+  })
+
+  it('formata horas decimais com sinal', () => {
+    expect(formatSignedHoursMinutes(0.88)).toBe('+0h 53min')
+    expect(formatSignedHoursMinutes(-0.88)).toBe('-0h 53min')
+  })
+
+  it('calcula a diferença entre atual e estimado', () => {
+    expect(calculateDifferenceHours(14.7, 15.58)).toBe(-0.88)
+    expect(calculateDifferenceHours(15.58, 14.7)).toBe(0.88)
   })
 
   it('faz parse de hh:mm para horas decimais', () => {

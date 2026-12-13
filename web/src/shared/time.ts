@@ -18,6 +18,20 @@ export function formatHoursMinutes(hours: number): string {
   return `${sign}${wholeHours}h ${String(minutes).padStart(2, '0')}min`
 }
 
+export function formatSignedHoursMinutes(hours: number): string {
+  const totalMinutes = decimalHoursToMinutes(hours)
+  const sign = totalMinutes > 0 ? '+' : totalMinutes < 0 ? '-' : ''
+  const absoluteMinutes = Math.abs(totalMinutes)
+  const wholeHours = Math.trunc(absoluteMinutes / MINUTES_PER_HOUR)
+  const minutes = absoluteMinutes % MINUTES_PER_HOUR
+
+  return `${sign}${wholeHours}h ${String(minutes).padStart(2, '0')}min`
+}
+
+export function calculateDifferenceHours(actualHours: number, estimatedHours: number): number {
+  return Math.round((actualHours - estimatedHours) * 100) / 100
+}
+
 export function parseHoursMinutes(value: string): number | null {
   const normalized = value.trim().toLowerCase().replace(/\s+/g, '')
   const match = normalized.match(/^(\d{1,5}):?(\d{2})$/)
