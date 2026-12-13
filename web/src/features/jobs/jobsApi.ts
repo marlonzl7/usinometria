@@ -51,3 +51,8 @@ export async function completeJob(id: number, request: CompleteJobRequest): Prom
   const { data } = await api.patch<CompleteJobResponse>(`/jobs/${id}/complete`, request)
   return data
 }
+
+export function getJobDifference(job: Job): number | null {
+  if (job.status !== 'COMPLETED' || job.actualTime === null) return null
+  return Math.round((job.actualTime - job.estimatedTime) * 100) / 100
+}
