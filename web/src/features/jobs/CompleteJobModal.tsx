@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { getErrorMessage, parseFieldErrors, toApiError } from '../../shared/api/errors'
-import { calculateDifferenceHours, formatHoursMinutes, formatSignedHoursMinutes } from '../../shared/time'
+import { calculateDifferenceHours, formatHoursMinutes, formatHoursMinutesInput, formatSignedHoursMinutes } from '../../shared/time'
 import type { CompleteJobResponse, Job } from './jobsApi'
+import { getEstimatedJobLabel, getSavedJobDifferenceLabel, getSavedJobPrimaryValue } from './completeJobModalCopy'
 import { useCompleteJob } from './useCompleteJob'
 import { parseActualTime, validateActualTime } from './jobValidation'
 
@@ -18,7 +19,11 @@ interface FieldErrors {
 export function CompleteJobModal({ job, onClose }: CompleteJobModalProps) {
   const currentJob = job
   const completeJob = useCompleteJob()
-  const [actualTime, setActualTime] = useState('')
+  const [actualTime, setActualTime] = useState(
+    currentJob?.actualTime === null || currentJob?.actualTime === undefined
+      ? ''
+      : formatHoursMinutesInput(currentJob.actualTime),
+  )
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [completedResult, setCompletedResult] = useState<CompleteJobResponse | null>(null)
@@ -101,7 +106,7 @@ export function CompleteJobModal({ job, onClose }: CompleteJobModalProps) {
         </div>
 
         <div className="preview-box">
-          <p className="card__label">Dados do trabalho</p>
+          <p className="card__label">{getEstimatedJobLabel()}</p>
           <strong>{formatHoursMinutes(currentJob.estimatedTime)}</strong>
           <small>{currentJob.volume.toFixed(2)} mm³ · em fabricação</small>
         </div>
@@ -109,11 +114,8 @@ export function CompleteJobModal({ job, onClose }: CompleteJobModalProps) {
         {completedResult ? (
           <div className="preview-box preview-box--success">
             <p className="card__label">Resultado salvo</p>
-            <strong>{formatSignedHoursMinutes(completedResult.difference)}</strong>
-            <small>
-              Real {formatHoursMinutes(completedResult.actualTime)} · estimado{' '}
-              {formatHoursMinutes(completedResult.estimatedTime)}
-            </small>
+            <strong>{getSavedJobPrimaryValue(completedResult)}</strong>
+            <small>{getSavedJobDifferenceLabel(completedResult)}</small>
             <div className="form__actions">
               <button type="button" className="btn" onClick={closeModal}>
                 Fechar
