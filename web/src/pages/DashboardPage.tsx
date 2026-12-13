@@ -3,11 +3,14 @@ import { useRate } from '../features/rate/useRate'
 import { RateCard } from '../features/rate/RateCard'
 import { JobsList } from '../features/jobs/JobsList'
 import { CreateJobModal } from '../features/jobs/CreateJobModal'
+import { CompleteJobModal } from '../features/jobs/CompleteJobModal'
+import type { Job } from '../features/jobs/jobsApi'
 import { useJobs } from '../features/jobs/useJobs'
 import { getErrorMessage, toApiError } from '../shared/api/errors'
 
 export function DashboardPage() {
   const [isCreateJobOpen, setIsCreateJobOpen] = useState(false)
+  const [jobToComplete, setJobToComplete] = useState<Job | null>(null)
   const rateQuery = useRate()
   const jobsQuery = useJobs('IN_PROGRESS')
 
@@ -31,12 +34,15 @@ export function DashboardPage() {
         error={jobsError}
         actionLabel="+ Nova estimativa"
         onAction={() => setIsCreateJobOpen(true)}
+        rowActionLabel="Registrar resultado"
+        onRowAction={(job) => setJobToComplete(job)}
       />
       <CreateJobModal
         open={isCreateJobOpen}
         rate={rateQuery.data?.rate ?? null}
         onClose={() => setIsCreateJobOpen(false)}
       />
+      <CompleteJobModal job={jobToComplete} onClose={() => setJobToComplete(null)} />
     </>
   )
 }

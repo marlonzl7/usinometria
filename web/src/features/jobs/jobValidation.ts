@@ -1,3 +1,5 @@
+import { parseHoursMinutes } from '../../shared/time'
+
 const NAME_MAX_LENGTH = 150
 const VOLUME_MAX_INTEGER_DIGITS = 10
 const VOLUME_MAX_FRACTION_DIGITS = 2
@@ -38,4 +40,18 @@ export function parseDecimalInput(value: string): number | null {
 
   const parsed = Number(normalized)
   return Number.isFinite(parsed) ? parsed : null
+}
+
+export function validateActualTime(value: string): string | null {
+  if (!value.trim()) return 'é obrigatório'
+
+  const parsed = parseHoursMinutes(value)
+  if (parsed === null) return 'use o formato hh:mm'
+  if (parsed <= 0) return 'deve ser maior que zero'
+
+  return null
+}
+
+export function parseActualTime(value: string): number | null {
+  return parseHoursMinutes(value)
 }

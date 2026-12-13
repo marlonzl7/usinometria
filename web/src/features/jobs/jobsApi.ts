@@ -24,6 +24,15 @@ export interface CreateJobResponse extends Job {
   rateUsed: number
 }
 
+export interface CompleteJobRequest {
+  actualTime: number
+}
+
+export interface CompleteJobResponse extends Omit<Job, 'actualTime'> {
+  actualTime: number
+  difference: number
+}
+
 export async function fetchJobs(status: JobStatus | null, signal?: AbortSignal): Promise<Job[]> {
   const { data } = await api.get<Job[]>('/jobs', {
     signal,
@@ -35,5 +44,10 @@ export async function fetchJobs(status: JobStatus | null, signal?: AbortSignal):
 
 export async function createJob(request: CreateJobRequest): Promise<CreateJobResponse> {
   const { data } = await api.post<CreateJobResponse>('/jobs', request)
+  return data
+}
+
+export async function completeJob(id: number, request: CompleteJobRequest): Promise<CompleteJobResponse> {
+  const { data } = await api.patch<CompleteJobResponse>(`/jobs/${id}/complete`, request)
   return data
 }
