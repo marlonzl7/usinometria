@@ -6,9 +6,10 @@ interface JobsTableProps {
   jobs: Job[]
   isLoading: boolean
   error: string | null
+  onEditJob?: (job: Job) => void
 }
 
-export function JobsTable({ jobs, isLoading, error }: JobsTableProps) {
+export function JobsTable({ jobs, isLoading, error, onEditJob }: JobsTableProps) {
   return (
     <section className="card jobs-card" aria-labelledby="history-title">
       <div className="section-header">
@@ -48,6 +49,13 @@ export function JobsTable({ jobs, isLoading, error }: JobsTableProps) {
                   Concluído em {job.finishedAt ? formatJobCreatedAt(job.finishedAt) : '—'}
                   {job.editedAt ? ` · editado em ${formatJobCreatedAt(job.editedAt)}` : ''}
                 </p>
+                {onEditJob && (
+                  <div className="job-item__actions">
+                    <button type="button" className="btn btn--secondary" onClick={() => onEditJob(job)}>
+                      Editar concluído
+                    </button>
+                  </div>
+                )}
               </li>
             )
           })}

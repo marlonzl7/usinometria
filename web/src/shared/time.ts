@@ -28,6 +28,15 @@ export function formatSignedHoursMinutes(hours: number): string {
   return `${sign}${wholeHours}h ${String(minutes).padStart(2, '0')}min`
 }
 
+export function formatHoursMinutesInput(hours: number): string {
+  const totalMinutes = decimalHoursToMinutes(hours)
+  const absoluteMinutes = Math.abs(totalMinutes)
+  const wholeHours = Math.trunc(absoluteMinutes / MINUTES_PER_HOUR)
+  const minutes = absoluteMinutes % MINUTES_PER_HOUR
+
+  return `${String(wholeHours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`
+}
+
 export function calculateDifferenceHours(actualHours: number, estimatedHours: number): number {
   return Math.round((actualHours - estimatedHours) * 100) / 100
 }
