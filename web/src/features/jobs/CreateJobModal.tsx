@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { getErrorMessage, parseFieldErrors, toApiError } from '../../shared/api/errors'
 import { formatHoursMinutes } from '../../shared/time'
+import { VolumeCalculatorModal } from '../volumeCalculator/VolumeCalculatorModal'
 import { useCreateJob } from './useCreateJob'
 import { parseDecimalInput, validateJobName, validateJobVolume } from './jobValidation'
 
@@ -27,6 +28,7 @@ export function CreateJobModal({ open, rate, onClose }: CreateJobModalProps) {
   const [volume, setVolume] = useState('')
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [formError, setFormError] = useState<string | null>(null)
+  const [isCalculatorOpen, setIsCalculatorOpen] = useState(false)
 
   const parsedVolume = parseDecimalInput(volume)
   const preview = useMemo(() => calculatePreview(rate, parsedVolume), [rate, parsedVolume])
@@ -43,6 +45,11 @@ export function CreateJobModal({ open, rate, onClose }: CreateJobModalProps) {
   function closeModal() {
     resetForm()
     onClose()
+  }
+
+  function useCalculatedVolume(calculatedVolume: number) {
+    setVolume(calculatedVolume.toFixed(2))
+    setIsCalculatorOpen(false)
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -129,6 +136,12 @@ export function CreateJobModal({ open, rate, onClose }: CreateJobModalProps) {
             {fieldErrors.volume && <small className="field__error">{fieldErrors.volume}</small>}
           </label>
 
+          <div className="form__actions form__actions--start">
+            <button type="button" className="btn btn--secondary" onClick={() => setIsCalculatorOpen(true)}>
+              Calcular volume
+            </button>
+          </div>
+
           <div className="preview-box">
             <p className="card__label">Prévia da estimativa</p>
             <strong>{preview ?? '—'}</strong>
@@ -148,6 +161,7 @@ export function CreateJobModal({ open, rate, onClose }: CreateJobModalProps) {
             </button>
           </div>
         </form>
+        <VolumeCalculatorModal open={isCalculatorOpen} onClose={() => setIsCalculatorOpen(false)} onUseVolume={useCalculatedVolume} />
       </div>
     </div>
   )
